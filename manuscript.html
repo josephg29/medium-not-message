@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Medium, Not the Message — Joseph Gannon · Paradime Research</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #fff;
+    --paper: #fff;
+    --text: #111;
+    --text-secondary: #555;
+    --text-tertiary: #888;
+    --border: #ccc;
+    --rule: #000;
+    --accent: #000;
+    --table-stripe: #fafafa;
+    --table-header: #f5f5f5;
+    --callout-bg: #fafafa;
+    --ref-indent: 2.2em;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #fff;
+      --paper: #fff;
+      --text: #111;
+      --text-secondary: #555;
+      --text-tertiary: #888;
+      --border: #ccc;
+      --rule: #000;
+      --accent: #000;
+      --table-stripe: #fafafa;
+      --table-header: #f5f5f5;
+      --callout-bg: #fafafa;
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e8e8e8;
+    color: var(--text);
+    font-family: 'Crimson Text', Georgia, 'Times New Roman', serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .paper {
+    max-width: 700px;
+    margin: 48px auto 96px;
+    padding: 72px 76px;
+    background: var(--paper);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.04), 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  @media (max-width: 800px) {
+    .paper { margin: 0; padding: 36px 24px; box-shadow: none; }
+    body { font-size: 16px; background: #fff; }
+  }
+
+  /* Running header */
+  .running-header {
+    display: flex; justify-content: space-between;
+    font-size: 0.7em; color: var(--text-tertiary);
+    font-variant: small-caps; letter-spacing: 0.08em;
+    margin-bottom: 48px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Title block */
+  .title-block { text-align: center; margin-bottom: 44px; padding-bottom: 32px; border-bottom: 1.5px solid var(--rule); }
+  .title { font-size: 1.65em; font-weight: 700; line-height: 1.18; margin-bottom: 12px; letter-spacing: -0.01em; }
+  .subtitle { font-size: 1.0em; font-weight: 400; font-style: italic; color: var(--text-secondary); line-height: 1.4; margin-bottom: 26px; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .authors { font-size: 1.1em; font-weight: 600; margin-bottom: 4px; }
+  .authors a { color: var(--text); text-decoration: none; }
+  .affiliation { font-size: 0.88em; color: var(--text-secondary); margin-bottom: 2px; }
+  .contact { font-size: 0.8em; color: var(--text-tertiary); margin-top: 3px; }
+  .contact a { color: var(--text-tertiary); }
+  .date { font-size: 0.82em; color: var(--text-tertiary); font-style: italic; margin-top: 8px; }
+  .word-count { font-size: 0.72em; color: var(--text-tertiary); margin-top: 10px; }
+
+  /* Abstract */
+  .abstract-block { margin-bottom: 44px; }
+  .abstract-label { text-align: center; font-size: 0.72em; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 16px; }
+  .abstract-text { font-size: 0.9em; line-height: 1.6; text-align: justify; hyphens: auto; padding: 0 8px; }
+  .keywords { margin-top: 12px; font-size: 0.8em; color: var(--text-tertiary); font-style: italic; padding: 0 8px; }
+  .keywords strong { font-style: normal; font-weight: 600; color: var(--text-secondary); margin-right: 6px; }
+
+  /* Sections */
+  .section { margin-top: 40px; }
+  .section h2 { font-size: 1.08em; font-weight: 700; font-variant: small-caps; letter-spacing: 0.06em; margin-bottom: 16px; color: var(--text); }
+  .section h2 .sec-num { font-variant: normal; font-weight: 700; margin-right: 6px; color: var(--text); }
+
+  .subsection { margin-top: 22px; }
+  .subsection h3 { font-size: 0.98em; font-weight: 600; font-style: italic; margin-bottom: 8px; color: var(--text); }
+  .subsection h3 .subsec-num { font-style: normal; font-weight: 700; margin-right: 4px; color: var(--text); }
+
+  p { margin-bottom: 13px; text-align: justify; hyphens: auto; }
+  p:last-child { margin-bottom: 0; }
+
+  /* Tables */
+  .table-wrapper { margin: 20px 0; overflow-x: auto; }
+  .table-caption { font-size: 0.82em; font-weight: 600; margin-bottom: 6px; }
+  .table-caption .table-num { font-weight: 700; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.84em; line-height: 1.45; }
+  thead th { background: var(--table-header); font-weight: 600; text-align: left; padding: 6px 10px; border-bottom: 1.5px solid var(--rule); white-space: nowrap; }
+  tbody td { padding: 5px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:nth-child(even) td { background: var(--table-stripe); }
+  .table-note { font-size: 0.76em; color: var(--text-tertiary); margin-top: 5px; line-height: 1.4; }
+
+  /* Figure */
+  .figure-wrapper { margin: 24px 0; }
+  .figure-caption { font-size: 0.82em; font-weight: 600; margin-bottom: 10px; }
+  .figure-caption .fig-num { font-weight: 700; }
+  .figure-wrapper svg { display: block; width: 100%; height: auto; }
+  .figure-note { font-size: 0.76em; color: var(--text-tertiary); margin-top: 5px; }
+
+  /* Callout */
+  .callout { margin: 16px 0; padding: 12px 16px; border-left: 1.5px solid var(--rule); background: var(--callout-bg); font-size: 0.9em; }
+  .callout p { margin-bottom: 5px; text-align: left; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* Lists */
+  ul, ol { margin: 8px 0 12px 22px; font-size: 0.93em; }
+  li { margin-bottom: 5px; }
+
+  /* Declarations */
+  .declarations { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .declarations h2 { font-size: 1.0em; font-weight: 700; font-variant: small-caps; letter-spacing: 0.06em; margin-bottom: 2px; margin-top: 20px; color: var(--text); }
+  .declarations h2:first-child { margin-top: 0; }
+  .declarations p { font-size: 0.86em; color: var(--text-secondary); text-align: left; }
+
+  /* References */
+  .references { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .references h2 { font-size: 1.05em; font-weight: 700; font-variant: small-caps; letter-spacing: 0.06em; margin-bottom: 16px; }
+  .ref-list { list-style: none; margin: 0; padding: 0; }
+  .ref-list li { padding-left: var(--ref-indent); text-indent: calc(-1 * var(--ref-indent)); margin-bottom: 7px; font-size: 0.84em; line-height: 1.5; color: var(--text-secondary); }
+  .ref-list li .ref-num { font-weight: 600; color: var(--text); margin-right: 3px; }
+
+  /* Appendix */
+  .appendix { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .appendix h2 { font-size: 1.05em; font-weight: 700; font-variant: small-caps; letter-spacing: 0.06em; margin-bottom: 14px; }
+  .appendix h3 { font-size: 0.9em; font-weight: 600; margin-top: 16px; margin-bottom: 6px; }
+
+  /* Footer */
+  .paper-footer { margin-top: 52px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.74em; color: var(--text-tertiary); text-align: center; line-height: 1.6; }
+  hr.section-break { border: none; border-top: 1px dotted var(--border); margin: 40px 0; }
+
+  /* Inline */
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  code { font-family: 'JetBrains Mono', 'SF Mono', monospace; font-size: 0.8em; background: var(--table-stripe); padding: 1px 3px; border: 1px solid var(--border); border-radius: 2px; }
+
+  /* Print */
+  @media print {
+    body { background: white; font-size: 10.5pt; }
+    .paper { max-width: none; margin: 0; padding: 0.6in 0.85in; box-shadow: none; border-radius: 0; background: white; }
+    .title-block { border-bottom-color: #000; }
+    .callout { border-left-color: #000; background: none; }
+    thead th { border-bottom-color: #000; background: none; }
+    tbody td { border-bottom-color: #aaa; }
+    tbody tr:nth-child(even) td { background: none; }
+    .references, .appendix, .paper-footer, .declarations { border-top-color: #000; }
+    @page { margin: 0.4in; }
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+
+<div class="running-header">
+  <span>Presence over content in LLM agent fleets</span>
+  <span>Gannon (2026)</span>
+</div>
+
+<header class="title-block">
+  <h1 class="title">The Medium, Not the Message</h1>
+  <p class="subtitle">Presence and Rhythm of Communication, Not Its Content, Drive Collective Gains in LLM Agent Fleets</p>
+  <p class="authors">Joseph Gannon</p>
+  <p class="affiliation">Paradime Research, Independent</p>
+  <p class="contact"><a href="mailto:joseph@paradime.tech">joseph@paradime.tech</a></p>
+  <p class="date">July 3, 2026</p>
+  <p class="word-count">~6,500 words</p>
+</header>
+
+<div class="abstract-block">
+  <div class="abstract-label">Abstract</div>
+  <div class="abstract-text">
+    <p>Multi-agent systems powered by large language models (LLMs) can talk, role-play, and reason about each other, but it is not yet clear how much and how each social ability actually contributes to getting work done together. I report a controlled experiment where five LLM-driven Minecraft agents collect resources in a shared 100×100 world, compared on a forageability-screened panel of 10 seeds analysed as matched pairs. Enabling inter-agent chat (C2) nearly doubles fleet yield over a silent baseline (C1): 578 → 1145 sticks, +98% (Wilcoxon <em>W</em> = 1, <em>p</em> = 0.004, rank-biserial <em>r</em> = 0.96). To ask <em>why</em>, I decompose the gain with two different controls. A matched-decision-rate silent condition (C1fast) recovers ~46% of the benefit (+261, <em>p</em> = 0.049): a portion of the chat's value is mechanical — chatter sets a new pace and breaks stuck loops in the model's harness. The remaining ~54% (+305, <em>p</em> = 0.037) survives rate-matching. I then test whether that residual is <em>information</em> with a pre-registered placebo: agents hear proficient, genuine chat about a previous, different map. The placebo matches or beats real chat on the primary per-decision-efficiency metric (0.65 vs 0.55, with the point estimate favouring the placebo; <em>W</em> = 20, <em>p</em> = 0.78, not significant), and it still beats silence comfortably (979 vs 578, on 9 of 10 seeds). With only 10 seeds and a placebo that is not yet rate-matched, I cannot prove that content is irrelevant. But across all four conditions, the active ingredient looks like the presence and rhythm of communication rather than the information the messages carry. The C1/C2/placebo primary comparisons were pre-registered; the C1fast rhythm decomposition is a post-hoc control. I outline the planned persona (C3) and Theory-of-Mind (C4) conditions and a rate-matched placebo follow-up.</p>
+  </div>
+  <p class="keywords"><strong>Keywords:</strong> multi-agent LLM systems · communication · social presence · placebo control · collective foraging · pre-registration</p>
+</div>
+
+<!-- ═══════════ 1. INTRODUCTION ═══════════ -->
+<div class="section">
+  <h2><span class="sec-num">1.</span> Introduction</h2>
+
+  <p>This project marks a deliberate change of scope. Earlier work in this lab aimed at high-skill single-agent competence — bots that mine, craft, and build through long tool chains — and it repeatedly stalled on brittle crafting and decision-loop failures. Here I step back to a smaller, cleaner, measurable question: when several language-capable agents share one simple goal, how much does each layer of social ability actually help the group succeed?</p>
+
+  <p>The task is intentionally minimal. Five agents inhabit one bounded world and try to accumulate sticks. Sticks are a good unit of measurement, because they are easy to count, the early-game path to obtain them is short, and "do the agents step on each other or divide the work?" is a question with a numeric answer. By holding the task fixed and adding one social capability at a time — communication, then identity, then belief-modelling — I can attribute any change in performance to the capability I just switched on.</p>
+
+  <p>This document was written first as a pre-registration. It fixed the design, measures, and hypotheses before any data was collected, so that results could not be quietly reshaped to fit a story. It now also reports the conditions run to date: the silent baseline (C1), inter-agent chat (C2), and two controls (a matched-decision-rate silent condition C1fast, and a pre-registered placebo). The persona (C3) and Theory-of-Mind (C4) conditions remain planned. Section 2 situates the study in prior work, Section 3 specifies the methods, Section 4 defines every measure and the analysis plan, Section 5 reports results, Section 6 discusses their implications, and Section 7 covers contributions and next steps. The appendices summarize the apparatus and implementation notes against the existing codebase.</p>
+</div>
+
+<!-- ═══════════ 2. BACKGROUND ═══════════ -->
+<div class="section">
+  <h2><span class="sec-num">2.</span> Background and Related Work</h2>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">2.1</span> Multi-Agent LLM Systems and Generative Agents</h3>
+    <p>Large language models (LLMs), neural networks trained to predict text, have recently been used as the "minds" of autonomous software agents that perceive a world, reason in natural language, and act. Park et al. [1] introduced <em>generative agents</em>: 25 LLM-driven characters in a Sims-like sandbox that planned their days, formed relationships, and coordinated group activities such as organizing a party. Their architecture stores experiences in memory, periodically synthesizes them into higher-level reflections, and retrieves them to guide behaviour. A parallel line of work studies how multiple LLM agents <em>cooperate</em> on tasks. CAMEL [2] pairs role-playing agents that converse to solve problems together, showing that structured communication between LLM agents can drive autonomous task completion. These works establish that LLM agents can exhibit believable social behaviour, but they largely <em>demonstrate</em> coordination rather than isolating <em>which</em> social ingredients cause it.</p>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">2.2</span> Emergent Communication in Multi-Agent Systems</h3>
+    <p>Before LLMs, a substantial body of multi-agent reinforcement learning (MARL) research asked whether agents could <em>invent</em> communication protocols when sharing a reward. Foerster et al. [3] showed that deep agents can learn discrete signalling end-to-end to solve partially observable tasks, and Lazaridou et al. [4] demonstrated that agents playing referential "guess-the-image" games develop their own grounded language out of the need to communicate. The central finding — that a communication channel can measurably raise task success — motivates my condition C2 (chat enabled). My setting differs in one important way: these agents already possess language, so I test whether <em>using</em> it helps, rather than whether it emerges.</p>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">2.3</span> Theory of Mind in LLMs</h3>
+    <p>Theory of Mind (ToM) is the human ability to attribute mental states — beliefs, intentions, desires — to others, including beliefs that differ from reality ("false beliefs"). Kosinski [5] reported that recent LLMs solve classic false-belief tasks at roughly the level of a six-year-old, suggesting ToM-like behaviour may emerge from scale. This claim is contested, and benchmarks like Social IQa [6] show LLMs still trail humans on social commonsense. The result that matters most for my design is from Moghaddam and Honey [7], who showed that <em>prompting</em> a model to reason step-by-step about another agent's beliefs before acting substantially boosts ToM accuracy. That defines what I mean operationally by "ToM prompting" in condition C4: each agent is asked to model what its teammates currently believe and intend — for example, where they think sticks are, or where they are headed — and to factor that into its own choice.</p>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">2.4</span> Collective Foraging as the Task</h3>
+    <p>I frame stick-gathering through optimal foraging theory, the behavioural-ecology account of how animals maximize resource intake per unit effort under constraints such as travel time and patch depletion [8]. Foraging is a natural testbed for coordination because efficiency is quantifiable (sticks per agent per minute) and because the social challenge is concrete: avoid clumping on the same depleted patch, divide the map, and share the locations of rich patches.</p>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">2.5</span> The Gap This Experiment Fills</h3>
+    <p>Prior work shows that communication can help (MARL), that LLM agents can role-play distinct identities (CAMEL, generative agents), and that ToM prompting can sharpen social reasoning. What is missing is a controlled test that <em>stacks these social layers one at a time on a single measurable task</em>. My four cumulative conditions — baseline C1, then chat C2, then chat plus distinct personas C3, then chat plus personas plus ToM prompting C4 — isolate the marginal contribution of each layer. The core question: does each added social capability (communication, then identity, then belief-modelling) produce a measurable gain in collective efficiency, or do returns plateau once agents can simply talk?</p>
+  </div>
+</div>
+
+<!-- ═══════════ 3. METHODS ═══════════ -->
+<div class="section">
+  <h2><span class="sec-num">3.</span> Methods and Experimental Design</h2>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">3.1</span> Independent Variable</h3>
+    <p>The single manipulated variable is <strong>social condition</strong>, a four-level <em>cumulative</em> factor. Each level adds one capability to the level below it, so any performance change isolates the capability that was just added.</p>
+
+    <div class="table-wrapper">
+      <div class="table-caption"><span class="table-num">Table 1.</span> The four cumulative conditions (independent variable).</div>
+      <table>
+        <thead><tr><th>Level</th><th>Name</th><th>Capabilities</th></tr></thead>
+        <tbody>
+          <tr><td><strong>C1</strong></td><td>Baseline</td><td>5 agents, no inter-agent chat</td></tr>
+          <tr><td><strong>C2</strong></td><td>+Communication</td><td>C1 + agents send and receive in-world chat</td></tr>
+          <tr><td><strong>C3</strong></td><td>+Personas</td><td>C2 + distinct name, temperament, and role tendency per agent</td></tr>
+          <tr><td><strong>C4</strong></td><td>+Theory of Mind</td><td>C3 + agents prompted to model others' beliefs before deciding</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Because the design is a ladder, C2 − C1 measures the effect of communication alone, C3 − C2 the effect of identity, and C4 − C3 the effect of explicit mental-state modelling.</p>
+
+    <p><strong>Two interpretive controls (not ladder levels).</strong> To unpack <em>why</em> C2 beats C1, two further cells branch off C2. <strong>C1fast</strong> (silent, decision-rate matched to C2) isolates the share of gain that is pure decision rhythm, and a <strong>placebo</strong> (C2 prompt, hearing real chat from a <em>different</em> map) isolates whether the rest is message content. Both are reported in §5; neither is a level of the C1–C4 independent variable.</p>
+
+    <p><strong>Implementation hooks.</strong> Chat already flows in-game: the brain's <code>say</code> field is passed to <code>bot.chat()</code> (brain.js:1042), inbound messages surface via the <code>chat</code> event (instance.js:442), and are recorded as <code>chat_in</code> (player-memory.js:231). Conditions are realized by gating that path (C1), enabling it (C2), populating the per-agent persona string (instance.js:267, C3), and prepending a ToM block to <code>buildSystemPrompt</code> (brain.js:441, C4). See Appendix B.</p>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">3.2</span> Environment and Apparatus</h3>
+    <p>All trials run on one shared offline-mode Minecraft server with a 100 × 100 block play area enforced by the world border. Five mineflayer agents connect simultaneously.</p>
+    <p><strong>Resource operationalization.</strong> In Minecraft, <code>stick</code> is not a world-collectible item — it is <em>crafted</em> from 2 planks (from logs). The dependent measure is <strong>crafted sticks</strong>: total stick items produced fleet-wide, counted from inventory deltas. This reuses the supported recipe path <code>craft(stick)</code> (brain.js:378) without custom item-spawning. "Foraging" means the natural early-game chain <em>logs → planks → sticks</em>.</p>
+    <p>The existing dashboard and watchdog (<code>npm run supervisor</code>) provide live telemetry and auto-restart, so a crashed slot does not silently zero a trial.</p>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">3.3</span> Procedure</h3>
+    <p><strong>Run length.</strong> Each trial is a fixed 30-minute wall-clock budget per agent.</p>
+    <p><strong>Replicates.</strong> Ten trials per condition on a fixed forageability-screened seed panel (<code>data/forage-pilot/seeds.json</code>), analysed as matched pairs. C1, C1fast, C2, and the placebo are complete at <em>n</em> = 10; C3 and C4 are planned.</p>
+    <p><strong>Start positions.</strong> Agents are teleported to randomized spawn points (seeded RNG, logged per trial).</p>
+    <p><strong>Reset protocol.</strong> Atomic slot recycle between trials via <code>POST /api/admin/slots/&lt;n&gt;/recycle</code>, preceded by a health check (<code>bash .brain/scripts/health-check.sh</code>) to confirm LLM key and disk headroom (&gt;500 MB). Always resolve the listener PID; never trust the spawn PID.</p>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">3.4</span> Controls Held Constant</h3>
+    <p>The <strong>LLM and decoding</strong>: DeepSeek-V4-flash (<code>deepseek/deepseek-v4-flash</code> via OpenRouter, throughput routing, thinking disabled). <strong>Map seed</strong> regenerated fresh each trial. <strong>Time budget</strong>: 30 min/agent. <strong>Full ~25-skill action space</strong> and all hardening tunables unchanged. <strong>Fleet size</strong>: exactly five agents.</p>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">3.5</span> Hypotheses</h3>
+    <p><strong>H1 (Baseline floor).</strong> C1 produces nonzero but uncoordinated activity.</p>
+    <p><strong>H2 (Communication helps).</strong> Chat (C2) increases total sticks vs. C1.</p>
+    <p><strong>H3 (Personas help).</strong> Distinct roles (C3) increase sticks vs. C2 via emergent specialization.</p>
+    <p><strong>H4 (Theory of Mind helps).</strong> Mental-state modelling (C4) increases sticks vs. C3 via anticipatory coordination.</p>
+    <div class="callout"><p><strong>Status.</strong> H1 characterized, H2 <em>supported</em> (§5), but the placebo (A2) revises H2's assumed mechanism. H3 and H4 remain to be run.</p></div>
+  </div>
+</div>
+
+<!-- ═══════════ 4. MEASURES ═══════════ -->
+<div class="section">
+  <h2><span class="sec-num">4.</span> Measures and Analysis Plan</h2>
+  <p>All metrics are derived from per-bot event logs (skill decisions, positions, inventory deltas) plus two probes (chat-content tagging, ToM prediction). Each run is a fixed 30-minute window.</p>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">4.1</span> Primary Outcome: Collective Efficiency</h3>
+    <p><strong>Fleet yield</strong>: total sticks held across all 5 bots' inventories at run end. <strong>Per-agent rate</strong>: sticks ÷ active minutes, averaged across bots.</p>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">4.2</span> Secondary and Mechanism Measures</h3>
+    <div class="table-wrapper">
+      <div class="table-caption"><span class="table-num">Table 2.</span> Mechanism measures.</div>
+      <table>
+        <thead><tr><th>Measure</th><th>Operational definition</th><th>How logged</th></tr></thead>
+        <tbody>
+          <tr><td>Communication volume</td><td>Chat messages per agent per minute (C2–C4)</td><td>Count chat events / active-min, per bot</td></tr>
+          <tr><td>Content type</td><td><em>Coordination</em> (location, target, claim) vs. <em>chatter</em></td><td>Regex pre-filter + LLM classifier</td></tr>
+          <tr><td>Spatial division</td><td>Mean pairwise distance, sampled every 5 s; territory overlap</td><td>Dashboard positions; offline computation</td></tr>
+          <tr><td>Equity</td><td>CV of per-agent final stick counts; Gini cross-check</td><td>Final inventories</td></tr>
+          <tr><td>Redundant-effort rate</td><td>Fraction of 5-s windows with ≥2 bots targeting same node</td><td>Skill-decision log</td></tr>
+          <tr><td>Idle/stuck time</td><td>Seconds with no position change and no successful skill</td><td>Brain's hardblock/oscillation guards</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><p><strong>ToM-Accuracy Probe (C4 only).</strong> Every 90 s, one bot predicts another's next skill. Accuracy = hits ÷ probes. Baseline: predict fleet's most common skill. Probes written to <code>tom-probe.jsonl</code>.</p></div>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">4.3</span> Analysis Plan</h3>
+    <div class="callout"><p><strong>Amendment A1 — 2026-06-13 (paired design).</strong> Supersedes original plan for between-condition comparisons. Seeds carry 37× density range; yield tracks abundance (<em>r</em> ≈ 0.60). Adjacent-pair comparisons use the <strong>Wilcoxon signed-rank test</strong> on per-seed paired differences, with matched-pairs rank-biserial correlation as effect size. Seed identity is the pairing key.</p></div>
+    <div class="callout"><p><strong>Amendment A2 — 2026-06-16 (placebo-chat control).</strong> Pre-registered before data. C2 − C1 confounds chat occurrence with chat content. Placebo agents are deaf to live peers; a feeder injects real C2 chat from a <em>different</em> seed. <strong>Locked primary:</strong> per-decision efficiency, one-sided paired Wilcoxon, H: C2 &gt; placebo. Confirmed before any placebo runs.</p></div>
+    <p><em>Original plan superseded by A1. n grew from 8 to 10; unpaired Mann–Whitney U replaced by paired Wilcoxon.</em></p>
+    <p>Each adjacent pair tested directly. Effect sizes (Cliff's δ or Hedges' <em>g</em>) preferred over <em>p</em>-values given small samples. Proportions get bootstrap 95% CIs.</p>
+    <p><strong>Mediation.</strong> Check whether coordination % and spatial spread <em>explain</em> yield gains.</p>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">4.4</span> Expected Results (Directional Sketch)</h3>
+    <div class="table-wrapper">
+      <div class="table-caption"><span class="table-num">Table 3.</span> Directional predictions (recorded before data).</div>
+      <table>
+        <thead><tr><th>Condition</th><th>Fleet yield</th><th>Spatial spread</th><th>Equity (CV)</th><th>Redundancy</th></tr></thead>
+        <tbody>
+          <tr><td>C1 no-chat</td><td>baseline (low)</td><td>low (clump)</td><td>high (uneven)</td><td>high</td></tr>
+          <tr><td>C2 +chat</td><td>↑ moderate</td><td>↑</td><td>↓</td><td>↓</td></tr>
+          <tr><td>C3 +personas</td><td>↑ or flat<sup>a</sup></td><td>↑↑ (role split)</td><td>↓ or ↑<sup>a</sup></td><td>↓</td></tr>
+          <tr><td>C4 +ToM</td><td>↑↑ highest</td><td>↑↑</td><td>lowest</td><td>lowest</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note"><sup>a</sup> Personas may trade raw yield for division of labour. C1/C2 directions confirmed (§5); C3/C4 not yet run.</p>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">4.5</span> Threats to Validity</h3>
+    <p><strong>LLM nondeterminism.</strong> Mitigation: multiple replicates, fixed temperature, variance reported.</p>
+    <p><strong>Persona-content confound.</strong> Mitigation: neutral, length-matched persona text, logged.</p>
+    <p><strong>Chat-latency confound.</strong> Mitigation: measure decisions/min; normalize yield by decisions taken.</p>
+    <p><strong>Server lag / disk pressure (BUG-002).</strong> Mitigation: health-check before each run; abort if disk.freeMB &lt; 500.</p>
+    <p><strong>Order / seed effects.</strong> Mitigation: interleave condition order.</p>
+  </div>
+</div>
+
+<!-- ═══════════ 5. RESULTS ═══════════ -->
+<div class="section">
+  <h2><span class="sec-num">5.</span> Results</h2>
+  <p>Four cells complete at <em>n</em> = 10 on the screened panel, analysed as matched pairs per A1. Ladder conditions: C1 (silent baseline) and C2 (chat). Controls: C1fast (rate-matched silent) and placebo (content-scrambled). C3 and C4 not yet run.</p>
+
+  <div class="table-wrapper">
+    <div class="table-caption"><span class="table-num">Table 4.</span> Fleet yield by condition (<em>n</em> = 10 matched seeds).</div>
+    <table>
+      <thead><tr><th>Condition</th><th>What changes</th><th>Mean</th><th>SD</th><th>Key paired comparison</th></tr></thead>
+      <tbody>
+        <tr><td><strong>C1</strong></td><td>silence (baseline)</td><td>578.4</td><td>287.1</td><td>—</td></tr>
+        <tr><td><strong>C1fast</strong></td><td>silent, rate-matched to C2</td><td>839.5</td><td>—</td><td>+261 vs C1 · <em>p</em> = 0.049</td></tr>
+        <tr><td><strong>Placebo</strong></td><td>chat about different map</td><td>979.0</td><td>304.0</td><td>+401 vs C1 (9/10) · +140 vs C1fast (8/10)</td></tr>
+        <tr><td><strong>C2</strong></td><td>real inter-agent chat</td><td>1144.9</td><td>507.9</td><td>+566 vs C1 · <em>W</em> = 1, <em>p</em> = 0.004, <em>r</em> = 0.96</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══════════ FIGURE 1 ═══════════ -->
+  <div class="figure-wrapper">
+    <div class="figure-caption"><span class="fig-num">Figure 1.</span> Fleet yield by condition. Bars show mean net sticks at run end across <em>n</em> = 10 matched seeds. Error bars indicate ±1 SD. Paired Wilcoxon comparisons shown for C2 vs. C1 and C1fast vs. C1.</div>
+    <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" font-family="'Crimson Text', Georgia, serif">
+      <defs>
+        <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#999" stroke-width="0.8"/>
+        </pattern>
+        <pattern id="hatch-dark" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#555" stroke-width="0.8"/>
+        </pattern>
+      </defs>
+
+      <!-- Grid lines -->
+      <g stroke="#e8e8e8" stroke-width="0.5">
+        <line x1="80" y1="40" x2="600" y2="40"/><text x="72" y="44" fill="#999" font-size="10" text-anchor="end">1200</text>
+        <line x1="80" y1="97" x2="600" y2="97"/><text x="72" y="101" fill="#999" font-size="10" text-anchor="end">900</text>
+        <line x1="80" y1="154" x2="600" y2="154"/><text x="72" y="158" fill="#999" font-size="10" text-anchor="end">600</text>
+        <line x1="80" y1="211" x2="600" y2="211"/><text x="72" y="215" fill="#999" font-size="10" text-anchor="end">300</text>
+        <line x1="80" y1="268" x2="600" y2="268"/><text x="72" y="272" fill="#999" font-size="10" text-anchor="end">0</text>
+      </g>
+
+      <!-- Y axis -->
+      <line x1="80" y1="35" x2="80" y2="275" stroke="#333" stroke-width="0.8"/>
+      <!-- X axis -->
+      <line x1="80" y1="275" x2="600" y2="275" stroke="#333" stroke-width="0.8"/>
+      <text x="340" y="310" fill="#555" font-size="11" text-anchor="middle">Condition</text>
+      <text x="20" y="155" fill="#555" font-size="11" text-anchor="middle" transform="rotate(-90,20,155)">Fleet yield (net sticks)</text>
+
+      <!-- Y scale: 0 at y=275, 1200 at y=40, so each unit = (275-40)/1200 = 0.1958 px per stick -->
+
+      <!-- C1: 578.4 → y = 275 - 578.4*0.1958 = 275 - 113.3 = 161.7, SD 287.1 → 56.2px -->
+      <g>
+        <!-- Error bar -->
+        <line x1="140" y1="105.5" x2="140" y2="217.9" stroke="#333" stroke-width="0.8"/>
+        <line x1="133" y1="105.5" x2="147" y2="105.5" stroke="#333" stroke-width="0.8"/>
+        <line x1="133" y1="217.9" x2="147" y2="217.9" stroke="#333" stroke-width="0.8"/>
+        <!-- Bar -->
+        <rect x="112" y="161.7" width="56" height="113.3" fill="#ddd" stroke="#333" stroke-width="0.8"/>
+        <!-- Label -->
+        <text x="140" y="295" fill="#333" font-size="12" text-anchor="middle">C1</text>
+        <text x="140" y="96" fill="#555" font-size="10" text-anchor="middle">578</text>
+      </g>
+
+      <!-- C1fast: 839.5 → y = 275 - 839.5*0.1958 = 275 - 164.4 = 110.6 (no SD given, use ~250 est) -->
+      <g>
+        <!-- Bar -->
+        <rect x="232" y="110.6" width="56" height="164.4" fill="url(#hatch)" stroke="#333" stroke-width="0.8"/>
+        <!-- Arrow C1→C1fast -->
+        <line x1="168" y1="140" x2="225" y2="140" stroke="#333" stroke-width="0.6" stroke-dasharray="3,2"/>
+        <text x="196" y="134" fill="#555" font-size="9" text-anchor="middle">+261 *</text>
+        <!-- Label -->
+        <text x="260" y="295" fill="#333" font-size="12" text-anchor="middle">C1fast</text>
+        <text x="260" y="101" fill="#555" font-size="10" text-anchor="middle">840</text>
+      </g>
+
+      <!-- Placebo: 979.0 → y = 275 - 979.0*0.1958 = 275 - 191.7 = 83.3, SD 304.0 → 59.5px -->
+      <g>
+        <line x1="380" y1="23.8" x2="380" y2="142.8" stroke="#333" stroke-width="0.8"/>
+        <line x1="373" y1="23.8" x2="387" y2="23.8" stroke="#333" stroke-width="0.8"/>
+        <line x1="373" y1="142.8" x2="387" y2="142.8" stroke="#333" stroke-width="0.8"/>
+        <rect x="352" y="83.3" width="56" height="191.7" fill="url(#hatch-dark)" stroke="#333" stroke-width="0.8"/>
+        <text x="380" y="295" fill="#333" font-size="12" text-anchor="middle">Placebo</text>
+        <text x="380" y="16" fill="#555" font-size="10" text-anchor="middle">979</text>
+      </g>
+
+      <!-- C2: 1144.9 → y = 275 - 1144.9*0.1958 = 275 - 224.2 = 50.8, SD 507.9 → 99.5px -->
+      <g>
+        <line x1="500" y1="-48.7" x2="500" y2="150.3" stroke="#333" stroke-width="0.8"/>
+        <!-- Clip error bar at top of chart -->
+        <line x1="493" y1="35" x2="507" y2="35" stroke="#333" stroke-width="0.8"/>
+        <line x1="493" y1="150.3" x2="507" y2="150.3" stroke="#333" stroke-width="0.8"/>
+        <rect x="472" y="50.8" width="56" height="224.2" fill="#555" stroke="#333" stroke-width="0.8"/>
+        <!-- Arrow C1→C2 with significance -->
+        <line x1="640" y1="161.7" x2="640" y2="50.8" stroke="#333" stroke-width="0.6"/>
+        <text x="648" y="110" fill="#333" font-size="9">+566</text>
+        <text x="648" y="121" fill="#333" font-size="9" font-weight="700">p=0.004</text>
+        <!-- Label -->
+        <text x="500" y="295" fill="#333" font-size="12" text-anchor="middle">C2</text>
+        <text x="520" y="45" fill="#555" font-size="10" text-anchor="start">1145</text>
+      </g>
+
+      <!-- Legend -->
+      <rect x="100" y="318" width="12" height="12" fill="#ddd" stroke="#333" stroke-width="0.5"/>
+      <text x="116" y="328" fill="#555" font-size="10">C1 (silent baseline)</text>
+      <rect x="250" y="318" width="12" height="12" fill="url(#hatch)" stroke="#333" stroke-width="0.5"/>
+      <text x="266" y="328" fill="#555" font-size="10">C1fast (rate-matched)</text>
+      <rect x="400" y="318" width="12" height="12" fill="url(#hatch-dark)" stroke="#333" stroke-width="0.5"/>
+      <text x="416" y="328" fill="#555" font-size="10">Placebo</text>
+      <rect x="490" y="318" width="12" height="12" fill="#555" stroke="#333" stroke-width="0.5"/>
+      <text x="506" y="328" fill="#555" font-size="10">C2 (real chat)</text>
+
+      <!-- Note -->
+      <text x="80" y="333" fill="#999" font-size="9">* p = 0.049 (exploratory). Error bars: ±1 SD. n = 10 matched seeds per condition.</text>
+    </svg>
+    <p class="figure-note">C1fast and this decomposition are post-hoc (devised after C1/C2 were collected) and should be interpreted as exploratory. C2 − C1 is the primary pre-registered comparison.</p>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">5.1</span> The C1 Baseline</h3>
+    <p>Ten silent runs: mean 578.4 sticks (SD 287.1, CV 0.50, range 241–1163, Gini 0.31). High CV is terrain-side (37× density range; <em>r</em> ≈ 0.60 between log-count and yield). Density variance cancels in paired comparisons. Artifact: <code>c1-baseline-FINAL-n10.json</code>.</p>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">5.2</span> Communication Nearly Doubles Yield (C2 vs. C1)</h3>
+    <p>Mean paired gain: +566.5 (~+98%). Nine of ten seeds favour C2. Paired Wilcoxon: <em>W</em> = 1, <em>n</em> = 10, <em>p</em> = 0.0039 (two-sided), <em>r</em> = 0.96. <strong>H2's prediction supported.</strong> But the mechanism is not location-sharing — §5.4 shows gain does not depend on chat content. Artifact: <code>c2-FINAL-n10.json</code>.</p>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">5.3</span> Why It Helps, Part 1: Decision Rhythm (C1fast)</h3>
+    <p>C2 agents made ~3× more decisions per bot-minute than C1 (14.6 vs. 5.1). C1fast is silent but forces a periodic re-think at C2's cadence. <strong>Post-hoc / exploratory.</strong></p>
+
+    <div class="table-wrapper">
+      <div class="table-caption"><span class="table-num">Table 5.</span> Additive decomposition of C2 gain (<em>n</em> = 10). Post-hoc.</div>
+      <table>
+        <thead><tr><th>Component</th><th>Δ sticks</th><th>% of gain</th><th><em>p</em></th><th><em>r</em></th></tr></thead>
+        <tbody>
+          <tr><td>Rhythm-only (C1fast − C1)</td><td>+261.1</td><td>46%</td><td>0.049</td><td>0.709</td></tr>
+          <tr><td>Beyond-rhythm (C2 − C1fast)</td><td>+305.4</td><td>54%</td><td>0.037</td><td>0.745</td></tr>
+          <tr><td><strong>Total (C2 − C1)</strong></td><td><strong>+566.5</strong></td><td><strong>100%</strong></td><td><strong>0.004</strong></td><td><strong>0.964</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>~46% of chat's benefit is mechanical: re-pacing breaks stuck loops. The other 54% survives rate-matching. C2 is 1.74× more efficient than C1fast on sticks per decision (<em>p</em> = 0.0059). Both component <em>p</em>-values are marginal — read as decomposition, not knife-edge. Artifacts: <code>c1fast-FINAL-n10.json</code>, <code>c2-vs-c1fast-efficiency.json</code>.</p>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">5.4</span> Why It Helps, Part 2: It Is Not the Content (Placebo)</h3>
+    <p>Pre-registered placebo test (A2): agents hear real chat from <em>the wrong map</em>.</p>
+
+    <div class="table-wrapper">
+      <div class="table-caption"><span class="table-num">Table 6.</span> Pre-registered confirmatory test. Per-decision efficiency, <em>n</em> = 10.</div>
+      <table>
+        <thead><tr><th>Metric</th><th>Real chat (C2)</th><th>Placebo</th></tr></thead>
+        <tbody>
+          <tr><td>Per-decision efficiency</td><td>0.553</td><td><strong>0.648</strong></td></tr>
+          <tr><td>Per-seed wins</td><td>4</td><td><strong>6</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><p>One-sided paired Wilcoxon, H: C2 &gt; placebo — <em>W</em> = 20, <em>p</em> = 0.78 · <strong>not significant</strong> (trend reversed)</p></div>
+
+    <p><strong>Not confirmed:</strong> chat content is not the active ingredient. The placebo is not <em>worse</em> — it just doesn't lose. On raw sticks C2 leads (1144.9 vs. 979.0, 7/10), but that's a decision-<em>count</em> artifact: the rate-normalized metric removes it. Any chatter beats silence: placebo beats C1 on 9/10 seeds (+401) and C1fast on 8/10 (+140).</p>
+
+    <p>With <em>n</em> = 10 and unmatched rate, this is failure to <em>confirm</em>, not proof of irrelevance. But the pattern across all four conditions: the <strong>presence and rhythm of conversation</strong> is the active ingredient. Artifacts: <code>placebo-FINAL-n10.json</code>, <code>placebo-vs-c2-efficiency.json</code>.</p>
+  </div>
+
+  <div class="subsection">
+    <h3><span class="subsec-num">5.5</span> Caveats</h3>
+    <p><strong>Small <em>n</em>.</strong> Good power for C2 − C1 (<em>r</em> = 0.96) but marginal for decomposition (<em>p</em> = 0.037–0.049). Directional, not knife-edge.</p>
+    <p><strong>Placebo not rate-matched.</strong> ~26% fewer decisions than C2. v2 placebo needed (§7).</p>
+    <p><strong>Coordination under-measured.</strong> No correlation between "coordination %" and yield gain (Spearman ρ = −0.10). Positions not logged for C1/C2; spatial predictions untestable this batch.</p>
+    <p><strong>One model, one task.</strong> DeepSeek-V4-flash only; generalization open.</p>
+  </div>
+</div>
+
+<!-- ═══════════ 6. DISCUSSION ═══════════ -->
+<div class="section">
+  <h2><span class="sec-num">6.</span> Discussion</h2>
+
+  <p>The central finding is that enabling inter-agent chat nearly doubles a five-agent LLM fleet's collective output, but the mechanism is not what a coordination account would predict. The gains do not depend on message content: agents hearing fluent, grounded chat about a <em>different</em> map match or exceed the efficiency of agents hearing the real thing. And roughly half the benefit is recoverable without any peer communication at all, simply by forcing agents to re-decide at the same cadence that chat would have induced.</p>
+
+  <p>This pattern — large raw gain, no content dependency, partial rhythm recovery — is consistent with an account where the primary value of chat is that it breaks decision-loop inertia. Silent agents drift into repetitive patterns: they target the same block repeatedly, get stuck, hit the hardblock guards, and waste time in wait states. Chat, and to a lesser extent forced periodic re-thinks, interrupts those loops. The effect is mechanical rather than semantic. A message that says "found oak at −12, 30" and a message that says "found oak at 45, −8" about a different world both serve the same function: they make the agent stop, re-observe, and pick a fresh action.</p>
+
+  <p>This interpretation reframes the contribution. The paper is not primarily a demonstration that LLM agents can coordinate through language — Park et al. [1] and CAMEL [2] already showed they can. It is instead a decomposition of <em>why</em> communication helps in this setting, and the answer is uncomfortable for the field: much of what looks like emergent coordination may be an artifact of decision scheduling. The finding that a simple periodic re-think recovers ~46% of chat's benefit, and that a content-scrambled placebo recovers essentially all of the efficiency gain, suggests that the coordination story in multi-agent LLM systems deserves more scrutiny than it typically receives.</p>
+
+  <p><strong>Limitations.</strong> Underpowered for decomposition (<em>n</em> = 10), placebo not yet rate-matched, coordination measures underdeveloped, single model and task. C3 and C4 — adding identity and mental-state modelling — may tell a different story when agents have genuine information asymmetry. The forced-reflection arm (§7) tests whether self-interruption alone suffices.</p>
+
+  <p><strong>Implications for practitioners.</strong> Two directions. First, a cheap periodic re-think signal is worth adding regardless of communication channels: it breaks loops and costs nothing beyond API calls already being made. Second, if investing in sophisticated inter-agent messaging, measure whether the content is doing work. The placebo design — feed agents real chat from a previous run and see if performance drops — is a lightweight check any multi-agent system can adopt.</p>
+</div>
+
+<!-- ═══════════ 7. CONTRIBUTIONS AND NEXT STEPS ═══════════ -->
+<div class="section">
+  <h2><span class="sec-num">7.</span> Contributions and Next Steps</h2>
+
+  <div class="callout"><p><strong>Contribution.</strong> On a controlled, pre-registered, matched-pairs task, inter-agent chat nearly doubles an LLM fleet's collective yield (+98%, <em>p</em> = 0.004). Using a decision-rate control and a content-scrambled placebo, the benefit is <em>not</em> the information exchanged but the presence and rhythm of conversation. For practitioners: much of "agent coordination" may be the cheaper effect of agents pausing and re-deciding. A periodic re-think alone recovers ~46% of the gain.</p></div>
+
+  <p><strong>Next steps, in order:</strong></p>
+  <ol>
+    <li><strong>v2 rate-matched placebo.</strong> Force-match the placebo's re-think rate to C2's. Closes §5.5 caveat.</li>
+    <li><strong>C3 (+personas)</strong> on the same panel. Positions now logged; spatial-spread and redundancy tests enabled.</li>
+    <li><strong>C4 (+Theory of Mind).</strong> ToM-prompting and prediction-probe stage (Appendix B.3, §4.2).</li>
+    <li><strong>Forced-reflection arm.</strong> No-chat condition with periodic self-reflection prompts. Tests whether self-interruption alone suffices.</li>
+  </ol>
+</div>
+
+<!-- ═══════════ DECLARATIONS ═══════════ -->
+<div class="declarations">
+  <h2>Acknowledgments</h2>
+  <p>The author thanks the developers of mineflayer, mineflayer-pathfinder, OpenRouter, and the openai Node.js SDK. The agent fleet is built on mineflayer with LLM calls routed through OpenRouter to DeepSeek.</p>
+
+  <h2>Author Contributions</h2>
+  <p>J. Gannon designed the study, built the experimental harness, collected all data, performed the analysis, and wrote the manuscript.</p>
+
+  <h2>Data Availability</h2>
+  <p>All data files, the experiment harness, analysis scripts, and the placebo pre-registration are archived in a dedicated public repository at <a href="https://github.com/josephg29/forage-pilot">github.com/josephg29/forage-pilot</a>. Final per-condition datasets (C1, C1fast, C2, placebo; <em>n</em> = 10 matched seeds each) are in <code>data/</code>. The experiment harness and analysis scripts are in <code>scripts/</code>. The placebo pre-registration (Amendment A2) is at <code>prereg-placebo.md</code>.</p>
+
+  <h2>Code Availability</h2>
+  <p>The agent fleet (mineflayer-based LLM decision loop, dashboard, watchdog, and slot recycling) is available at <a href="https://github.com/josephg29/warden">github.com/josephg29/warden</a>. The foraging experiment layer — harness, seed screening, coordination analysis, and report generation — is at <a href="https://github.com/josephg29/forage-pilot">github.com/josephg29/forage-pilot</a>. The manuscript source and original pre-registration are in the author's research vault at <a href="https://github.com/josephg29/secondmind">github.com/josephg29/secondmind</a>.</p>
+
+  <h2>Competing Interests</h2>
+  <p>The author declares no competing interests.</p>
+
+  <h2>Funding</h2>
+  <p>This research received no external or institutional funding. Costs associated with API usage and computational resources were covered through personal family funds.</p>
+</div>
+
+<hr class="section-break">
+
+<!-- ═══════════ REFERENCES ═══════════ -->
+<div class="references">
+  <h2>References</h2>
+  <ol class="ref-list">
+    <li><span class="ref-num">[1]</span> J. S. Park, J. O'Brien, C. J. Cai, M. R. Morris, P. Liang, and M. S. Bernstein. "Generative Agents: Interactive Simulacra of Human Behavior." In <em>Proceedings of UIST</em>, 2023. arXiv:2304.03442.</li>
+    <li><span class="ref-num">[2]</span> G. Li, H. Hammoud, H. Itani, D. Khizbullin, and B. Ghanem. "CAMEL: Communicative Agents for 'Mind' Exploration of Large Language Model Society." In <em>Advances in NeurIPS</em>, 2023. arXiv:2303.17760.</li>
+    <li><span class="ref-num">[3]</span> J. Foerster, Y. M. Assael, N. de Freitas, and S. Whiteson. "Learning to Communicate with Deep Multi-Agent Reinforcement Learning." In <em>Advances in NeurIPS</em>, 2016. arXiv:1605.06676.</li>
+    <li><span class="ref-num">[4]</span> A. Lazaridou, A. Peysakhovich, and M. Baroni. "Multi-Agent Cooperation and the Emergence of (Natural) Language." In <em>Proceedings of ICLR</em>, 2017. arXiv:1612.07182.</li>
+    <li><span class="ref-num">[5]</span> M. Kosinski. "Evaluating Large Language Models in Theory of Mind Tasks." arXiv:2302.02083, 2023.</li>
+    <li><span class="ref-num">[6]</span> M. Sap, H. Rashkin, D. Chen, R. LeBras, and Y. Choi. "Social IQa: Commonsense Reasoning about Social Interactions." In <em>Proceedings of EMNLP</em>, 2019.</li>
+    <li><span class="ref-num">[7]</span> S. R. Moghaddam and C. J. Honey. "Boosting Theory-of-Mind Performance in Large Language Models via Prompting." arXiv:2304.11490, 2023.</li>
+    <li><span class="ref-num">[8]</span> D. W. Stephens and J. R. Krebs. <em>Foraging Theory</em>. Princeton University Press, 1986.</li>
+  </ol>
+</div>
+
+<!-- ═══════════ APPENDIX A ═══════════ -->
+<div class="appendix">
+  <h2>Appendix A. Apparatus Summary</h2>
+  <p>The study runs on the existing <code>mc-mission-control</code> Node.js mineflayer fleet: an LLM decision loop (<code>src/bots/brain.js</code>, ~25 skills with hardblock/oscillation guards), one bot per mineflayer instance (<code>src/bots/instance.js</code>), lifecycle management (<code>src/bots/manager.js</code>), atomic slot recycling (<code>src/admin.js</code>), and a live dashboard plus watchdog (<code>src/server/http.js</code>, <code>ws.js</code>; <code>npm run supervisor</code>). The 5-parallel rig assigns slots 1–5 to ports 25565–25569; for this experiment all five bots point at a single shared world.</p>
+</div>
+
+<!-- ═══════════ APPENDIX B ═══════════ -->
+<div class="appendix">
+  <h2>Appendix B. Implementation Notes</h2>
+  <p>Minimal instrumentation to realize C1 → C4 on the existing fleet. All bots share one Brain per bot (instance.js:273), one LLM client per brain (brain.js:585), and one fleet-wide rate bucket (brain.js:145).</p>
+
+  <h3>B.1 Chat Toggle (C1 vs. C2)</h3>
+  <p>Outbound: <code>this._bot.chat(out)</code> at brain.js:1042, gated on <code>result.say</code>. Toggle via env flag. Inbound: <code>_scheduleThink('chat:…')</code> at brain.js:829–833 — suppress under same flag for true baseline. Leave <code>_recordDecision</code>/<code>_emit</code> intact so <code>say</code> is still logged under C1.</p>
+
+  <h3>B.2 Personas (C3)</h3>
+  <p>System prompt assembled by <code>buildSystemPrompt</code> (brain.js:441). Per-bot persona string via constructor options (brain.js:577, wired from instance.js:273). Keep prefix short (~4 KB prompt budget, 6 req/s bucket).</p>
+
+  <h3>B.3 Theory-of-Mind Step (C4)</h3>
+  <p>Second prompt stage before action pick: predict each other bot's next forage target, append to user message (brain.js:1816). Doubles API load against <code>FLEET_LLM_RATE</code> (brain.js:143). Feed from <code>onDecision</code> fan-out (instance.js:275).</p>
+
+  <h3>B.4 Shared World and Reset</h3>
+  <p>Five bots on one server port (<code>PORT_BY_SLOT</code>, admin.js:31). Reset via <code>POST /api/admin/slots/&lt;n&gt;/recycle</code>. Resolve listener PID with <code>get-slot-pid.sh</code>. Run in Bash, not PowerShell (BUG-016).</p>
+
+  <h3>B.5 Logging</h3>
+  <p>Reuse existing <code>onEvent</code> sink (instance.js:276). Stick counts from <code>_lastKnownInventory</code> (brain.js:656). Chat captured at inbound handler and <code>lastDecision.say</code>. All errors through <code>safeError()</code>.</p>
+
+  <h3>B.6 Risks and Gotchas</h3>
+  <p><strong>Stuck-loop guards (BUG-001/003/006):</strong> log substitutions to avoid skewing stats. <strong>ToM doubles API load:</strong> may throttle into exponential backoff. <strong>PowerShell instability:</strong> orchestrate in Bash. <strong>Disk threshold:</strong> stop fleet if &lt;500 MB (BUG-002). <strong>DeepSeek latency:</strong> verify key, add retry jitter, abort timeout storms.</p>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="paper-footer">
+  Paradime Research preprint · Pre-registered protocol drafted 2026-06-02, results added 2026-06-22<br>
+  C1 / C1fast / C2 / placebo complete (<em>n</em> = 10 each); C3 / C4 planned.<br>
+  C1/C2/placebo primary comparisons pre-registered; C1fast decomposition is post-hoc.<br><br>
+  Correspondence: <a href="mailto:joseph@paradime.tech">joseph@paradime.tech</a>
+</footer>
+
+</div>
+</body>
+</html>
